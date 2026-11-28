@@ -125,9 +125,9 @@
 
 
     /* Paisagem ilustrada: papel quente, sol dourado e colinas oliva */
-    body{background:#eadfbd;color:#34392d}
-    .wallpaper-art{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-    .site-landscape{width:100%;height:100%;display:block}
+    body{background:transparent;color:#34392d}
+    .wallpaper-art{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+    .site-landscape{width:100%;height:100%;display:block}body>*:not(.wallpaper-art){position:relative;z-index:1}
     header{background:rgba(242,229,197,.96);backdrop-filter:none;border-bottom:1px solid #c9bb91}
     .topline{background:linear-gradient(90deg,#596345,#979665,#d4ad74,#c5b77f)}
     .brand-mark{border-color:#73784f;color:#596345}
