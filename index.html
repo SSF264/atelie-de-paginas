@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>Entre Páginas — uma biblioteca para explorar no seu ritmo</title>
+  <meta name="description" content="Uma biblioteca digital gratuita de livros interativos, cadernos e experiências para ler, escrever e explorar no seu ritmo.">
+  <style>
+    :root{
+      --paper:#f7f4ee; --paper2:#fffdf8; --ink:#292c27; --muted:#74776e;
+      --sage:#788675; --sage-dark:#53634f; --line:#e4e1d8; --rose:#d8b9b0;
+      --lav:#dedbe7; --butter:#eee5c9; --serif:Georgia,'Times New Roman',serif;
+      --sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      --shadow:0 18px 50px rgba(43,48,38,.07);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    .topline{height:5px;background:linear-gradient(90deg,var(--sage),var(--rose),#d9d1b7,var(--lav))}
+    header{position:sticky;top:0;z-index:10;background:rgba(247,244,238,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(228,225,216,.8)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:22px;letter-spacing:-.5px}
+    .brand-mark{width:34px;height:34px;border:1px solid var(--sage);border-radius:50%;display:grid;place-items:center;color:var(--sage-dark);font-size:17px}
+    .navlinks{display:flex;align-items:center;gap:28px;font-size:13px;color:#5e6259}
+    .navlinks a:hover{color:var(--sage-dark)}
+    .support-link{border:1px solid #c9cbbf;padding:9px 15px;border-radius:99px;color:var(--sage-dark)}
+    .hero{padding:88px 0 78px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:60px}
+    .eyebrow{font-size:11px;letter-spacing:2.3px;text-transform:uppercase;color:var(--sage-dark);font-weight:650}
+    h1,h2,h3,p{margin-top:0}
+    h1{font:normal clamp(46px,6vw,76px)/1.04 var(--serif);letter-spacing:-2.5px;margin:18px 0 22px;max-width:650px}
+    h1 em{font-weight:normal;color:var(--sage);font-style:italic}
+    .hero-copy{max-width:510px;color:#666a61;font-size:16px}
+    .actions{display:flex;gap:12px;align-items:center;margin-top:30px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;padding:13px 21px;font-size:13px;font-weight:600;transition:.2s;cursor:pointer}
+    .btn-primary{background:var(--sage-dark);color:white;border:1px solid var(--sage-dark)}
+    .btn-primary:hover{background:#3f4d3c;transform:translateY(-2px)}
+    .btn-quiet{border:1px solid #cfd0c5;color:#4e584a;background:transparent}
+    .btn-quiet:hover{background:#eeeee7}
+    .hero-art{min-height:390px;position:relative;display:grid;place-items:center}
+    .sun{position:absolute;width:290px;height:290px;border-radius:50%;background:#e8e2d3;right:7%;top:5%;opacity:.7}
+    .book-stack{position:relative;width:min(330px,90%);height:340px;display:flex;align-items:center;justify-content:center;transform:rotate(-4deg)}
+    .book{position:absolute;width:210px;height:290px;border-radius:4px 12px 12px 4px;box-shadow:var(--shadow);padding:25px 22px;display:flex;flex-direction:column;justify-content:space-between;border-left:7px solid rgba(0,0,0,.07)}
+    .book small{font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:.7}
+    .book strong{font:normal 30px/1.1 var(--serif);letter-spacing:-.7px}
+    .book span{font-size:10px;letter-spacing:1px;text-transform:uppercase;opacity:.65}
+    .book.one{background:#dce2d5;z-index:3;transform:translate(-45px,5px) rotate(-7deg)}
+    .book.two{background:#e9d9d2;z-index:2;transform:translate(32px,-7px) rotate(7deg)}
+    .book.three{background:#e6e1ed;z-index:1;transform:translate(80px,16px) rotate(14deg)}
+    .spark{position:absolute;color:var(--sage);font:28px var(--serif)}
+    .spark.a{top:40px;left:12%}.spark.b{bottom:36px;right:7%;font-size:20px}
+    .note{position:absolute;bottom:4px;left:4%;font:italic 14px var(--serif);color:#7c8074}
+    .section{padding:68px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+    .section h2{font:normal clamp(32px,4vw,45px)/1.1 var(--serif);letter-spacing:-1px;margin:9px 0 0}
+    .section-intro{max-width:390px;color:var(--muted);font-size:13px;margin:0}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+    .filter{border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 14px;font-size:12px;color:#666a61;cursor:pointer}
+    .filter.active,.filter:hover{background:#e7e9e1;border-color:#d3d9ce;color:#465443}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .book-card{background:var(--paper2);border:1px solid var(--line);border-radius:7px;padding:14px;transition:.25s}
+    .book-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .cover{height:235px;border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;padding:22px;position:relative;overflow:hidden}
+    .cover:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(48,56,43,.18);border-radius:50%;right:-38px;bottom:-44px}
+    .cover .mini{font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:.7}
+    .cover .cover-title{font:normal 34px/1.04 var(--serif);max-width:220px;letter-spacing:-1px;z-index:1}
+    .cover .cover-foot{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;opacity:.65}
+    .cover.sage{background:#dce2d5}.cover.rose{background:#eadbd5}.cover.lilac{background:#e4e0eb}.cover.butter{background:#eee7d1}
+    .card-meta{display:flex;justify-content:space-between;gap:12px;margin:15px 2px 5px;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--sage-dark)}
+    .book-card h3{font:normal 23px var(--serif);margin:4px 2px 5px}
+    .book-card p{font-size:12px;color:var(--muted);margin:0 2px 14px;min-height:40px}
+    .card-bottom{display:flex;justify-content:space-between;align-items:center;margin:0 2px 2px}
+    .text-link{font-size:12px;font-weight:650;color:var(--sage-dark);border-bottom:1px solid #b8c0b1;padding-bottom:2px}
+    .status{font-size:10px;color:#8b8d83}
+    .empty{padding:40px;text-align:center;color:var(--muted);grid-column:1/-1}
+    .manifesto{background:#e9e9e1;padding:62px 0;margin:25px 0}
+    .manifesto-inner{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px;align-items:center}
+    .manifesto-mark{font:italic 80px/1 var(--serif);color:var(--sage);text-align:center}
+    .manifesto h2{font:normal 35px/1.15 var(--serif);margin:0 0 13px}
+    .manifesto p{max-width:620px;color:#656b60;font-size:14px;margin:0}
+    .support{padding:72px 0}
+    .support-box{background:#e8ded7;border-radius:8px;padding:42px 46px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+    .support h2{font:normal 35px var(--serif);margin:8px 0 10px}
+    .support p{font-size:13px;color:#6e665f;max-width:570px;margin:0}
+    .donate{background:#fffaf5;border:1px solid #d7c4bb;border-radius:99px;padding:15px 22px;color:#68534b;font-size:13px;font-weight:650;white-space:nowrap}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:#85877e;font-size:11px}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .modal{position:fixed;inset:0;background:rgba(32,36,30,.45);z-index:30;display:none;align-items:center;justify-content:center;padding:20px}
+    .modal.open{display:flex}
+    .reader{width:min(760px,100%);max-height:90vh;overflow:auto;background:var(--paper2);border-radius:8px;padding:clamp(22px,5vw,48px);box-shadow:0 25px 80px rgba(0,0,0,.2);position:relative}
+    .close{position:absolute;right:18px;top:14px;border:0;background:transparent;font-size:25px;color:#777;cursor:pointer}
+    .reader h2{font:normal 38px var(--serif);margin:10px 0}
+    .reader .prompt{border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
+    .reader label{display:block;font:normal 20px var(--serif);margin-bottom:10px}
+    .reader textarea{width:100%;min-height:125px;resize:vertical;border:1px solid #deded4;border-radius:5px;background:#fffefa;padding:14px;font:14px/1.6 var(--sans);color:var(--ink);outline-color:var(--sage)}
+    .reader .saved{font-size:11px;color:var(--sage-dark);margin-top:8px}
+    .reader .checkline{display:flex;align-items:center;gap:10px;font-size:13px;color:#666;margin-top:15px}
+    .reader input{accent-color:var(--sage-dark)}
+    .reader-note{font-size:12px;color:var(--muted);margin-top:18px}
+    @media(max-width:760px){
+      .wrap{width:min(100% - 32px,560px)}.nav{height:66px}.navlinks{gap:14px}.navlinks a:not(.support-link){display:none}
+      .hero{padding:58px 0 35px;grid-template-columns:1fr;gap:18px}.hero-art{min-height:310px}.sun{width:230px;height:230px}
+      .book-stack{height:285px;transform:scale(.88) rotate(-4deg)}.note{left:9%}
+      .section{padding:48px 0}.section-head{display:block}.section-intro{margin-top:12px}.grid{grid-template-columns:1fr 1fr;gap:13px}
+      .cover{height:190px;padding:16px}.cover .cover-title{font-size:27px}.book-card{padding:9px}.book-card h3{font-size:20px}.book-card p{font-size:11px;min-height:55px}
+      .manifesto-inner{grid-template-columns:1fr;gap:12px}.manifesto-mark{font-size:60px}.manifesto h2{font-size:30px}
+      .support-box{grid-template-columns:1fr;padding:30px 24px}.donate{justify-self:start}
+    }
+    @media(max-width:430px){.grid{grid-template-columns:1fr}.cover{height:225px}.cover .cover-title{font-size:34px}.navlinks{gap:8px}.support-link{padding:8px 11px}.brand{font-size:19px}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Entre Páginas, início"><span class="brand-mark">e.</span> entre páginas</a>
+      <nav class="navlinks" aria-label="Navegação principal">
+        <a href="#biblioteca">Biblioteca</a><a href="#sobre">Sobre</a><a class="support-link" href="#apoie">Apoie o projeto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">Uma biblioteca digital independente</div>
+        <h1>Livros para explorar <em>no seu ritmo.</em></h1>
+        <p class="hero-copy">Um espaço gratuito para ler, escrever, experimentar e guardar um pouco do que passa pela cabeça. Sem pressa, sem respostas certas e sem obrigação de terminar.</p>
+        <div class="actions"><a class="btn btn-primary" href="#biblioteca">Explorar a biblioteca <span aria-hidden="true">&nbsp;↗</span></a><a class="btn btn-quiet" href="#sobre">Conhecer o projeto</a></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustração de três livros em tons suaves">
+        <div class="sun"></div><span class="spark a">✳</span><span class="spark b">✧</span>
+        <div class="book-stack">
+          <div class="book one"><small>caderno interativo</small><strong>No meu<br>ritmo</strong><span>um espaço para você</span></div>
+          <div class="book two"><small>leituras & ideias</small><strong>Pequenas<br>pausas</strong><span>em breve</span></div>
+          <div class="book three"><small>um convite</small><strong>Entre<br>linhas</strong><span>em breve</span></div>
+        </div>
+        <div class="note">um lugar para voltar quando quiser</div>
+      </div>
+    </section>
+
+    <section class="section" id="biblioteca">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">A coleção</div><h2>Encontre sua próxima leitura.</h2></div>
+          <p class="section-intro">Todos os livros são gratuitos. Escolha um tema, abra uma página e descubra o que faz sentido para você hoje.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar livros">
+          <button class="filter active" data-filter="todos">Todos</button>
+          <button class="filter" data-filter="caderno">Cadernos</button>
+          <button class="filter" data-filter="reflexao">Reflexão</button>
+          <button class="filter" data-filter="atividades">Atividades</button>
+        </div>
+        <div class="grid" id="bookGrid">
+          <article class="book-card" data-category="caderno reflexao">
+            <div class="cover sage"><span class="mini">caderno interativo</span><span class="cover-title">No meu<br>ritmo</span><span class="cover-foot">leitura • escrita • reflexão</span></div>
+            <div class="card-meta"><span>Caderno</span><span>Gratuito</span></div>
+            <h3>No meu ritmo</h3><p>Um espaço de escrita e reflexão para acompanhar o que cabe em cada dia.</p>
+            <div class="card-bottom"><a href="#" class="text-link open-reader" data-title="No meu ritmo">Abrir demonstração ↗</a><span class="status">Disponível</span></div>
+          </article>
+          <article class="book-card" data-category="reflexao">
+            <div class="cover rose"><span class="mini">leituras & ideias</span><span class="cover-title">Pequenas<br>pausas</span><span class="cover-foot">um convite à presença</span></div>
+            <div class="card-meta"><span>Reflexão</span><span>Gratuito</span></div>
+            <h3>Pequenas pausas</h3><p>Um futuro caderno para desacelerar e observar os pequenos momentos.</p>
+            <div class="card-bottom"><span class="text-link">Em preparação</span><span class="status">Em breve</span></div>
+          </article>
+          <article class="book-card" data-category="atividades">
+            <div class="cover lilac"><span class="mini">caderno de experiências</span><span class="cover-title">Entre<br>linhas</span><span class="cover-foot">ideias para experimentar</span></div>
+            <div class="card-meta"><span>Atividades</span><span>Gratuito</span></div>
+            <h3>Entre linhas</h3><p>Um espaço para explorar ideias por meio de pequenas atividades criativas.</p>
+            <div class="card-bottom"><span class="text-link">Em preparação</span><span class="status">Em breve</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" id="sobre">
+      <div class="wrap manifesto-inner">
+        <div class="manifesto-mark">✳</div>
+        <div><div class="eyebrow">Sobre este espaço</div><h2>Não precisa fazer tudo.<br>Você pode começar por uma página.</h2><p>Esta biblioteca nasce como um projeto pessoal e independente, feito para compartilhar livros e materiais gratuitos. Cada pessoa pode explorar do próprio jeito: ler, escrever, marcar, desenhar ou simplesmente passar por aqui.</p></div>
+      </div>
+    </section>
+
+    <section class="support" id="apoie">
+      <div class="wrap">
+        <div class="support-box">
+          <div><div class="eyebrow">Se quiser apoiar</div><h2>Um pequeno gesto ajuda a continuar.</h2><p>Todo o conteúdo permanece gratuito. Se este espaço fizer bem para você e quiser contribuir com R$ 2, sua doação voluntária ajuda a manter o projeto no ar e a criar novos livros.</p></div>
+          <a class="donate" id="donateLink" href="#" target="_blank" rel="noopener">Contribuir com R$ 2 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> entre páginas · projeto independente</span><span>Feito com cuidado, para ser explorado sem pressa.</span></div></footer>
+
+  <div class="modal" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader">
+      <button class="close" id="closeReader" aria-label="Fechar">×</button>
+      <div class="eyebrow">Prévia do leitor interativo</div>
+      <h2 id="readerTitle">No meu ritmo</h2>
+      <p style="color:var(--muted);font-size:13px">Esta é uma demonstração de como os livros poderão funcionar dentro da biblioteca.</p>
+      <div class="prompt"><label for="answer1">O que você gostaria de deixar registrado hoje?</label><textarea id="answer1" placeholder="Escreva algumas palavras, se quiser..."></textarea><div class="saved" id="savedState">Suas respostas ficam salvas neste navegador.</div></div>
+      <div class="prompt"><label>Como você prefere participar desta página?</label><label class="checkline"><input type="checkbox" id="choiceWrite"> Escrever um pouco</label><label class="checkline"><input type="checkbox" id="choiceThink"> Apenas pensar sobre a pergunta</label><label class="checkline"><input type="checkbox" id="choiceSkip"> Pular esta página por enquanto</label></div>
+      <p class="reader-note">Demonstração: as respostas são armazenadas apenas neste navegador. Ainda não existe conta de usuário nem sincronização entre dispositivos.</p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const filters = document.querySelectorAll('.filter');
+    const cards = document.querySelectorAll('.book-card');
+    filters.forEach(btn => btn.addEventListener('click', () => {
+      filters.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const value = btn.dataset.filter;
+      cards.forEach(card => card.style.display = value === 'todos' || card.dataset.category.includes(value) ? '' : 'none');
+    }));
+    const modal = document.getElementById('readerModal');
+    const answer = document.getElementById('answer1');
+    const saved = document.getElementById('savedState');
+    const storageKey = 'entre-paginas-demo-answer';
+    answer.value = localStorage.getItem(storageKey) || '';
+    answer.addEventListener('input', () => {
+      localStorage.setItem(storageKey, answer.value);
+      saved.textContent = 'Salvo neste navegador ✓';
+    });
+    document.querySelectorAll('.open-reader').forEach(link => link.addEventListener('click', e => {
+      e.preventDefault(); modal.classList.add('open'); document.body.style.overflow = 'hidden';
+      document.getElementById('readerTitle').textContent = link.dataset.title;
+    }));
+    function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
+    document.getElementById('closeReader').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => {if(e.target === modal) closeModal();});
+    document.addEventListener('keydown', e => {if(e.key === 'Escape') closeModal();});
+    // Configure o link de doação no arquivo README antes de publicar.
+  </script>
+</body>
+</html>
