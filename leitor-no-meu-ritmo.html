@@ -103,7 +103,35 @@ const nav=document.getElementById("pageNav"),page=document.getElementById("page"
 function save(){localStorage.setItem(key,JSON.stringify(state));updateProgress();const s=document.getElementById("saved");if(s)s.textContent="Salvo neste navegador ✓"}
 function updateProgress(){let n=flat.filter((_,i)=>state[i]?.visited).length;document.getElementById("bar").style.width=(n/total*100)+"%";document.getElementById("progressText").textContent=n+" de "+total+" propostas visitadas"}
 function buildNav(){let h='<button data-kind="cover">Capa e orientações</button>';sections.forEach((s,si)=>{h+='<button data-kind="section" data-s="'+si+'">SEÇÃO '+String(si+1).padStart(2,"0")+' · '+s.title+'</button>';let start=sections.slice(0,si).reduce((a,x)=>a+x.items.length,0);s.items.forEach((p,pi)=>h+='<button data-kind="item" data-i="'+(start+pi)+'">'+String(pi+1).padStart(2,"0")+' · '+p[0]+'</button>')});h+='<button data-kind="extra" data-e="0">Apoios que posso guardar</button><button data-kind="extra" data-e="1">Um encerramento possível</button><button data-kind="refs">Escopo e referências</button>';nav.innerHTML=h;nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.kind==="item")current=+b.dataset.i;else if(b.dataset.kind==="section")current=flat.findIndex(x=>x.section===+b.dataset.s);else if(b.dataset.kind==="cover")renderCover();else if(b.dataset.kind==="extra")renderExtra(+b.dataset.e);else renderRefs();if(b.dataset.kind==="item"||b.dataset.kind==="section")render()})}
-function renderCover(){page.innerHTML='<div class="page-no">ENTRE PÁGINAS · LIVRO INTERATIVO</div><h1>No meu ritmo</h1><p class="subtitle">Um livro interativo para adultos neurodivergentes</p><p class="intro">Altas habilidades/superdotação, TDAH, autismo e combinações.</p><div class="rule"></div><h2 style="font:25px Georgia">Antes de começar</h2><p>Este é um espaço de expressão emocional e reflexão. Não diagnostica, não oferece tratamento nem substitui acompanhamento profissional.</p><p>Você pode fazer uma proposta por vez, sem sequência obrigatória. Escreva, desenhe, marque opções ou apenas leia. Se hoje couber menos, use a alternativa indicada. Pare quando precisar.</p><p>As respostas são guardadas localmente neste navegador. Para preservar sua privacidade, evite registrar informações que não gostaria de manter neste dispositivo.</p><div class="less"><b>Se uma página pesar</b><p>Interrompa a atividade e procure apoio de alguém de confiança. No Brasil, o CVV oferece apoio emocional pelo telefone 188 e em cvv.org.br. Em situação de emergência, procure o serviço de emergência local.</p></div><div class="actions"><span></span><button class="navbtn primary" id="start">Começar pela seção 1 →</button></div>';document.getElementById("start").onclick=()=>{current=0;render()}}
+function renderCover(){
+page.innerHTML=`
+<div class="page-no">ENTRE PÁGINAS · LIVRO INTERATIVO</div>
+<h1>No meu ritmo</h1>
+<p class="subtitle">Um livro interativo para adultos neurodivergentes</p>
+<p class="intro">Altas habilidades/superdotação, TDAH, autismo e suas combinações.</p>
+<div class="rule"></div>
+<section class="section-intro"><div class="eyebrow">ANTES DE COMEÇAR</div><h2 style="font:25px Georgia;margin:8px 0">Você não precisa caber em todas as páginas.</h2>
+<p>Este é um espaço de expressão emocional para adultos. Você pode escrever, desenhar, apontar uma opção ou apenas ler.</p>
+<p>As sete seções acolhem experiências possíveis. Não existe um único jeito de ter altas habilidades, TDAH, autismo ou suas combinações. Você não precisa se reconhecer em todos os exemplos. Uma atividade pode servir em mais de uma seção; isso não identifica uma condição.</p>
+<p>Este livro não diagnostica, não oferece tratamento e não substitui acompanhamento profissional. Se está investigando seu perfil, as respostas podem ajudar numa conversa, mas não confirmam nem excluem hipóteses.</p></section>
+<section class="field"><h2 style="font:24px Georgia;margin:0 0 10px">Como usar</h2>
+<p><strong>Uma proposta por vez.</strong> Escolha uma página. Você pode começar pela seção que fizer sentido; não há sequência obrigatória.</p>
+<p><strong>Use o espaço principal.</strong> Responda com palavras, desenho ou marcas. Não há resposta correta.</p>
+<p><strong>Reduza, se quiser.</strong> A faixa “Se hoje couber menos” traz uma alternativa. Você escolhe uma versão; não precisa fazer as duas.</p>
+<p><strong>Encerre quando precisar.</strong> Não há meta diária, pontuação ou prazo. Pular uma página também é uma escolha.</p>
+<p class="muted">No papel, prefira lápis e teste canetas antes. Nesta versão digital, as respostas são salvas automaticamente neste navegador e dispositivo.</p></section>
+<section class="field"><h2 style="font:24px Georgia;margin:0 0 10px">Sem pressa de escolher</h2><p>Como quero responder? A forma pode mudar na próxima página.</p>
+<ul><li>Escrever poucas palavras</li><li>Desenhar ou fazer marcas</li><li>Apontar e pedir ajuda para registrar</li><li>Só ler por enquanto</li></ul>
+<div class="less"><b>Se hoje couber menos</b><p>Escolha só ler por enquanto.</p></div></section>
+<section class="less"><h2 style="font:23px Georgia;margin:0 0 8px">Se uma página pesar</h2>
+<p>Você pode interromper. Não é preciso terminar uma proposta que aumente o desconforto. Você pode fechar o livro, buscar uma atividade familiar ou pedir companhia, conforme o que lhe fizer bem.</p>
+<p>Se o sofrimento for persistente, intenso ou atrapalhar sua vida, procure um profissional de saúde. Você pode pedir adaptações de comunicação e ajuda para organizar a procura.</p>
+<p><strong>Apoio emocional no Brasil</strong><br>CVV: 188, gratuito, 24 horas por dia. Outras formas de contato: <a href="https://cvv.org.br/" target="_blank" rel="noopener">cvv.org.br</a>.</p>
+<p class="muted">Em perigo imediato, procure um serviço de emergência local. O CVV oferece escuta e não substitui atendimento de emergência. Fora do Brasil, procure os serviços da sua região.</p></section>
+<p class="muted">Você pode parar aqui.</p>
+<div class="actions"><span></span><button class="navbtn primary" id="start">Começar pela seção 1 →</button></div>`;
+document.getElementById("start").onclick=()=>{current=0;render()}
+}
 function render(){let p=flat[current],s=sections[p.section];state[current]??={};state[current].visited=true;buildNav();nav.querySelectorAll('[data-kind="item"]').forEach(b=>{if(+b.dataset.i===current)b.classList.add("active")});let h='<div class="page-no">NO MEU RITMO · SEÇÃO '+String(p.section+1).padStart(2,"0")+' · PROPOSTA '+String(p.number).padStart(2,"0")+'</div><div class="section-intro"><div class="eyebrow">'+s.title+'</div><strong>'+s.subtitle+'</strong><p>'+s.intro+'</p><p style="font-size:12px">'+s.note+' '+s.source+'</p></div><h1>'+p.title+'</h1><p class="intro">'+p.desc+'</p><div class="rule"></div>';
 h+=p.fields.map((f,i)=>'<div class="field"><label for="f'+i+'">'+f+'</label><textarea id="f'+i+'" placeholder="Escreva no seu ritmo…">'+(state[current].fields?.[i]||"")+'</textarea></div>').join("");
 if(p.options.length)h+='<div class="field">'+p.options.map((o,i)=>'<label class="choice"><input type="checkbox" data-opt="'+i+'" '+(state[current].options?.includes(i)?"checked":"")+'> '+o+'</label>').join("")+'</div>';
