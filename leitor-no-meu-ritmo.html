@@ -30,7 +30,36 @@ body{background:transparent!important}.wallpaper-art{position:fixed;inset:0;z-in
 .field textarea{background:#fff9eb!important;border:1px solid #c9bb94!important;color:#34392d!important}
 .field label,.page h1,.page h2{color:#34392d}
 .saved{color:#465238!important}
-</style></head><body><div class="wallpaper-art" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#f2e5c5"/><stop offset="1" stop-color="#ead9ad"/></linearGradient><linearGradient id="h" x2="0" y2="1"><stop stop-color="#a5a06b"/><stop offset="1" stop-color="#858b5c"/></linearGradient><linearGradient id="p" x2="0" y2="1"><stop stop-color="#e9d39e"/><stop offset="1" stop-color="#d9bd7f"/></linearGradient><pattern id="g" width="90" height="90" patternUnits="userSpaceOnUse"><circle cx="9" cy="14" r="1" fill="#776b48" opacity=".1"/><circle cx="54" cy="48" r=".8" fill="#776b48" opacity=".08"/></pattern></defs><rect width="1600" height="1000" fill="url(#s)"/><circle cx="1230" cy="270" r="118" fill="#d7a34d"/><path d="M0 470Q170 330 360 430T740 410Q930 275 1110 390T1600 350V1000H0Z" fill="#8d8d60"/><path d="M0 520Q210 400 430 500T850 470Q1080 350 1260 460T1600 420V1000H0Z" fill="url(#h)"/><path d="M0 745Q260 620 500 700T980 680Q1260 590 1600 690V1000H0Z" fill="#a9a06a"/><path d="M650 1000C760 880 580 825 720 745C850 665 740 625 860 575C960 535 1000 520 1080 485" fill="none" stroke="url(#p)" stroke-width="112" stroke-linecap="round"/><g fill="#586344"><path d="M95 870Q65 790 35 725Q115 760 95 870Z"/><path d="M95 870Q145 795 205 780Q175 855 95 870Z"/><path d="M1450 880Q1390 790 1405 720Q1470 790 1450 880Z"/><path d="M1450 880Q1500 800 1575 785Q1535 870 1450 880Z"/><path d="M310 610q-65-55-55-115 65 25 55 115zM310 610q35-85 105-85-12 75-105 85z"/></g><g fill="#f0d9a2"><path d="M80 260q40-55 90-12 40-40 78 6 45-3 50 34H60q-10-20 20-28z"/><path d="M1360 200q30-42 70-8 35-32 65 8 34 0 40 27h-190q-8-16 15-27z"/></g><rect width="1600" height="1000" fill="url(#g)"/></svg></div><div class="top"></div><header><div class="nav"><a class="brand" href="index.html">entre páginas</a><a class="back" href="index.html">← Voltar à biblioteca</a></div></header>
+
+/* Correção definitiva de contraste e separação do fundo */
+body{background:#e6d9b7!important;color:#34392d!important}
+.wallpaper-art{display:none!important}
+main{position:relative;z-index:1}
+.side{background:#f5ebd3!important;border:1px solid #b9aa7e!important;border-radius:14px!important;padding:20px!important;box-shadow:0 8px 24px rgba(54,55,36,.12)!important}
+.side p,.progress-label,.footnote{color:#4b503b!important}
+.pages button{color:#424a36!important}
+.pages button.active{background:#dce0b9!important;border-color:#92966b!important;color:#303a29!important}
+.page{background:#f3e8ce!important;border:1px solid #c9bb94!important;color:#34392d!important;box-shadow:0 14px 34px rgba(54,55,36,.13)!important}
+.page.cover{background:#dce0b9!important;color:#34392d!important}
+.page.coverpage{background:#263b2d!important;color:#f8f2e6!important}
+.page.coverpage h1{color:#f7f0e2!important}
+.page.coverpage .eyebrow{color:#d9c79a!important}
+.page.coverpage .subtitle,.page.coverpage .intro,.page.coverpage .page-no{color:#f0e5cb!important}
+.page.coverpage .navbtn.primary{background:#d9c79a!important;color:#263b2d!important;border-color:#d9c79a!important}
+.page.sectionpage{background:#e9e6cf!important;color:#34392d!important}
+.page.sectionpage h1{color:#34392d!important}
+.page.sectionpage .subtitle{color:#596345!important}
+.smallbtn,.navbtn{background:#f7edda!important;color:#39432f!important;border:1px solid #777c50!important;font-weight:600!important;opacity:1!important}
+.smallbtn:hover,.navbtn:hover:not(:disabled){background:#e9dfbd!important;color:#303a29!important}
+.navbtn.primary{background:#596345!important;color:#fff!important;border-color:#596345!important}
+.navbtn.primary:hover{background:#424d35!important;color:#fff!important}
+.navbtn:disabled{background:#e8dfca!important;color:#77725e!important;border-color:#c4b895!important;opacity:1!important}
+.field textarea{background:#fffaf0!important;border:1px solid #bfb18c!important;color:#34392d!important}
+.field label,.page h1,.page h2{color:#34392d}
+.page.coverpage h1{color:#f7f0e2!important}
+.progress{background:#d8d0b5!important}.progress span{background:#596345!important}
+.saved{color:#465238!important}
+</style></head><body><div class="top"></div><header><div class="nav"><a class="brand" href="index.html">entre páginas</a><a class="back" href="index.html">← Voltar à biblioteca</a></div></header>
 <main><aside class="side"><div class="eyebrow">Caderno interativo</div><h2>No meu ritmo</h2><p>Um livro de expressão e reflexão para adultos. Escolha qualquer proposta; não há sequência obrigatória.</p><div class="progress"><span id="bar"></span></div><div class="progress-label" id="progressText">0 de 63 propostas visitadas</div><nav class="pages" id="pageNav" aria-label="Páginas do caderno"></nav><p>As respostas ficam salvas neste navegador e neste dispositivo.</p><a class="smallbtn" style="display:inline-block;text-align:center;margin:0 0 10px" href="minhas-respostas.html">Minhas respostas ↗</a><button class="smallbtn" onclick="window.print()">Imprimir / salvar em PDF</button></aside>
 <section class="content"><article class="page" id="page"></article><p class="footnote">Este livro não diagnostica, não oferece tratamento e não substitui acompanhamento profissional. Você pode parar aqui.</p></section></main>
 <script>
